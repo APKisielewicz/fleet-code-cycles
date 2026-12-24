@@ -13,6 +13,7 @@ Use Python 3.9 or later with assertions enabled. Keep the scripts and data files
 | `python verify.py` | The complete certificate for Theorem 5.3 in dimension five |
 | `python verify.py 3` | The same certificate, followed by the codes, lists and win matrix for a triangle |
 | `python small.py` | Exhaustive enumeration in dimensions one through four for Proposition 5.2 |
+| `python chords.py` | The 22-chord construction of Proposition 5.4 |
 | `python pool.py` | Optional count of the vertices and arcs in the final search graph |
 
 ### Dimension five
@@ -31,6 +32,14 @@ For example, `python verify.py 3` selects indices 22, 23 and 24. Die 22 beats di
 - `starts.txt` contains one pair `k a_k` for each length from 3 to 1,750. Read `k` successive rows of `codes.txt` beginning at index `a_k`, wrapping around at 1,751. For the full cycle start at zero.
 
 For every code the program checks pairwise dichotomy of the words, computes the scores at all 32 shifts and sorts the scores to obtain the list. It checks that all lists are distinct. To compare two lists, it counts the ordered pairs of entries for which the first entry strictly exceeds the second. The denominator is 32 × 32 = 1,024, including ties.
+
+### A pancyclic subgraph with 22 chords
+
+Theorem 5.3 uses exactly one closing chord for each shorter cycle. Proposition 5.4 allows several chords on a cycle. The same 1,751 successor arcs together with a fixed set of 22 chords suffice for all lengths.
+
+Run `python chords.py` with `verify.py` and `codes.txt` in the same directory. The program checks all 1,773 arcs, enumerates the 7,001 subsets whose replaced paths are pairwise arc-disjoint (including the empty subset), and reconstructs and checks a simple directed cycle of each length from 3 through 1,751.
+
+Compare `python verify.py 5` and `python chords.py 5`. The first cycle uses the closing chord (18, 14). The second uses (6, 1750) and (1750, 3). The argument gives an upper bound of 22. The minimum remains undetermined.
 
 ### Dimensions one through four
 
